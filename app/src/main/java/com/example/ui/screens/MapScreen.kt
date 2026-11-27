@@ -144,7 +144,8 @@ fun MapScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    remember(context) { MapLibre.getInstance(context) }
+    val appContext = context.applicationContext
+    remember(appContext) { MapLibre.getInstance(appContext) }
 
     val mapView = remember {
         MapView(context).apply { onCreate(Bundle()) }

@@ -3,7 +3,11 @@ package com.example
 import android.Manifest
 import android.app.Application
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedDispatcherOwner
+import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.local.CellWatchDatabase
@@ -18,6 +22,7 @@ import com.example.data.local.UserTowerAssociationEntity
 import com.example.data.remote.BulgarianTowerDataProvider
 import com.example.export.ConnectionHistoryManager
 import com.example.export.DataExportBackupManager
+import com.example.model.AppLanguageMode
 import com.example.model.BulgarianOperator
 import com.example.model.CellularSnapshot
 import com.example.model.FrequencyInfo
@@ -1036,6 +1041,45 @@ class Phase21ProductionVerificationTest {
             assertEquals("Out-of-range latitude must be skipped", 0, badCoordRes.getOrThrow().routePointsRestored)
         } finally {
             db.close()
+        }
+    }
+
+    @Test
+    fun languageOverride_preservesActivityContextChainAndResolvesLocalizedStrings() {
+        val activityController = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        try {
+            val activity = activityController.get()
+            val baseConfig = activity.resources.configuration
+
+            // 1. Bulgarian override resolves BG strings AND keeps Activity in ContextWrapper chain
+            val (bgCtx, bgConfig) = applyLanguageOverride(activity, baseConfig, AppLanguageMode.BULGARIAN)
+            assertEquals("bg", bgConfig.locales[0].language)
+            assertEquals("Карта", bgCtx.getString(R.string.nav_map))
+            assertEquals("Настройки", bgCtx.getString(R.string.nav_settings))
+
+            var cursor: Context? = bgCtx
+            var foundRegistryOwner: ActivityResultRegistryOwner? = null
+            var foundBackOwner: OnBackPressedDispatcherOwner? = null
+            while (cursor != null) {
+                if (cursor is ActivityResultRegistryOwner) foundRegistryOwner = cursor
+                if (cursor is OnBackPressedDispatcherOwner) foundBackOwner = cursor
+                cursor = if (cursor is ContextWrapper) cursor.baseContext else null
+            }
+            assertNotNull("Localized context MUST preserve ActivityResultRegistryOwner chain", foundRegistryOwner)
+            assertNotNull("Localized context MUST preserve OnBackPressedDispatcherOwner chain", foundBackOwner)
+
+            // 2. English override resolves EN strings AND keeps Activity chain
+            val (enCtx, enConfig) = applyLanguageOverride(activity, baseConfig, AppLanguageMode.ENGLISH)
+            assertEquals("en", enConfig.locales[0].language)
+            assertEquals("Map", enCtx.getString(R.string.nav_map))
+            assertEquals("Settings", enCtx.getString(R.string.nav_settings))
+            assertTrue(enCtx is ContextWrapper && enCtx.baseContext === activity)
+
+            // 3. System default returns the original Activity context directly
+            val (sysCtx, _) = applyLanguageOverride(activity, baseConfig, AppLanguageMode.SYSTEM)
+            assertTrue(sysCtx === activity)
+        } finally {
+            activityController.destroy()
         }
     }
 }

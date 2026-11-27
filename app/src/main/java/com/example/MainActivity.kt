@@ -2,11 +2,15 @@ package com.example
 
 import android.Manifest
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -72,6 +76,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -121,11 +126,21 @@ class MainActivity : ComponentActivity() {
             }
 
             val baseContext = LocalContext.current
-            val localizedContext = remember(baseContext, preferences.languageMode) {
-                applyLanguageOverride(baseContext, preferences.languageMode)
+            val baseConfiguration = LocalConfiguration.current
+            val (localizedContext, localizedConfiguration) = remember(
+                baseContext,
+                baseConfiguration,
+                preferences.languageMode
+            ) {
+                applyLanguageOverride(baseContext, baseConfiguration, preferences.languageMode)
             }
 
-            CompositionLocalProvider(LocalContext provides localizedContext) {
+            CompositionLocalProvider(
+                LocalContext provides localizedContext,
+                LocalConfiguration provides localizedConfiguration,
+                LocalActivityResultRegistryOwner provides this@MainActivity,
+                LocalOnBackPressedDispatcherOwner provides this@MainActivity
+            ) {
                 MyApplicationTheme(darkTheme = isDark) {
                     BgCellWatchRootApp(
                         viewModel = viewModel,
@@ -137,12 +152,29 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun applyLanguageOverride(base: Context, mode: AppLanguageMode): Context {
-    if (mode == AppLanguageMode.SYSTEM) return base
+/**
+ * Wraps the host Activity context so Activity/Window/Theme/startActivity/ActivityResultRegistryOwner
+ * lookup chains remain intact while overriding only [Resources] for the chosen in-app language.
+ */
+private class LocalizedActivityContextWrapper(
+    base: Context,
+    private val localizedResources: Resources
+) : ContextWrapper(base) {
+    override fun getResources(): Resources = localizedResources
+}
+
+internal fun applyLanguageOverride(
+    base: Context,
+    baseConfig: Configuration,
+    mode: AppLanguageMode
+): Pair<Context, Configuration> {
+    if (mode == AppLanguageMode.SYSTEM) return base to baseConfig
     val locale = Locale.forLanguageTag(mode.code)
-    val config = Configuration(base.resources.configuration)
-    config.setLocale(locale)
-    return base.createConfigurationContext(config)
+    val config = Configuration(baseConfig).apply {
+        setLocale(locale)
+    }
+    val localizedResources = base.createConfigurationContext(config).resources
+    return LocalizedActivityContextWrapper(base, localizedResources) to config
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
