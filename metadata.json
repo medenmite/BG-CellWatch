@@ -1,0 +1,6 @@
+{
+  "name": "BG CellWatch",
+  "description": "Bulgarian cellular network monitor, real-time 2G/3G/4G/5G radio telemetry, tower resolution, and MapLibre base station mapping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

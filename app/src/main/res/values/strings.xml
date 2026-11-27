@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">BG CellWatch</string>
+    <string name="app_subtitle">Bulgarian RF Network Monitor</string>
+
+    <!-- Primary 5 Navigation Destinations -->
+    <string name="nav_map">Map</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_history">History</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Status & Actions -->
+    <string name="status_unavailable">Unavailable</string>
+    <string name="status_monitoring_active">BG Service ON</string>
+    <string name="status_monitoring_paused">Start BG Service</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_export">Export</string>
+    <string name="action_view_on_map">View on Map</string>
+    <string name="action_poll_modem">Poll Modem</string>
+    <string name="action_grant_permissions">Grant Permissions</string>
+
+    <!-- Permissions -->
+    <string name="permission_banner_title">Location &amp; Telephony Access Required</string>
+    <string name="permission_banner_desc">Android requires Fine Location and Phone State permissions to expose serving Cell IDs, TAC/LAC, PCI, Dual SIM status, and GPS distance to Bulgarian base stations.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Cellular Network Monitoring</string>
+    <string name="notif_channel_desc">Continuous cellular tower handover and signal monitoring in background</string>
+    <string name="notif_handover_channel_name">Cellular Handover Alerts</string>
+    <string name="notif_handover_channel_desc">Optional notifications for cell changes, tower handovers, 4G/5G switches, and connectivity loss</string>
+    <string name="notif_action_stop">Stop Monitoring</string>
+    <string name="notif_action_poll">Poll Now</string>
+
+    <!-- Map Screen -->
+    <string name="map_layers_title">Map Layers &amp; Filters</string>
+    <string name="map_follow_gps">Follow GPS</string>
+    <string name="map_free_explore">Explore</string>
+    <string name="map_no_towers_title">No Towers Loaded in Viewport</string>
+    <string name="map_no_towers_desc">Import OpenCelliD (MCC 284) or CRC/NCPHA datasets in Settings, or record live field measurements.</string>
+    <string name="map_import_db">Import DB</string>
+    <string name="map_heatmap_legend_title">Heatmap Scale</string>
+
+    <!-- Live Diagnostics -->
+    <string name="live_fgs_active">FOREGROUND SERVICE: ACTIVE</string>
+    <string name="live_fgs_standby">FOREGROUND SERVICE: STANDBY</string>
+    <string name="live_section_network">NETWORK INFORMATION</string>
+    <string name="live_section_identity">CELLULAR IDENTITY</string>
+    <string name="live_section_rf">RADIO FREQUENCY</string>
+    <string name="live_section_signal">SIGNAL QUALITY &amp; TIMING</string>
+    <string name="live_section_graphs">REAL-TIME SIGNAL GRAPHS</string>
+    <string name="live_section_tower">SERVING TOWER RESOLUTION</string>
+    <string name="live_section_neighbors">NEIGHBORING CELLS</string>
+
+    <!-- History & Sessions -->
+    <string name="history_tab_events">Connections</string>
+    <string name="history_tab_sessions">Sessions</string>
+    <string name="history_tab_unknown">Unknown Cells</string>
+
+    <!-- Analytics & Speed Test -->
+    <string name="analytics_title">NETWORK ANALYTICS</string>
+    <string name="analytics_speed_test_title">INTEGRATED SPEED TEST</string>
+    <string name="speed_test_warning_title">Mobile Data Usage Warning</string>
+    <string name="speed_test_warning_body">Running a manual speed test downloads and uploads test payloads (typically 10–30 MB) over your active connection. Continue?</string>
+    <string name="speed_test_start">Run Speed Test</string>
+    <string name="speed_test_cancel">Cancel Test</string>
+
+    <!-- Settings Categories -->
+    <string name="settings_cat_monitoring">MONITORING</string>
+    <string name="settings_cat_map">MAP &amp; OFFLINE CACHE</string>
+    <string name="settings_cat_notifications">NOTIFICATIONS</string>
+    <string name="settings_cat_database">TOWER DATABASE &amp; BACKUP</string>
+    <string name="settings_cat_privacy">PRIVACY &amp; LOCAL DATA</string>
+    <string name="settings_cat_application">APPLICATION</string>
+
+    <!-- Attribution -->
+    <string name="attribution_openfreemap">© OpenFreeMap © OpenMapTiles • Data from OpenStreetMap</string>
+    <string name="attribution_opencellid">OpenCelliD.org (CC BY-SA 4.0) • CRC &amp; NCPHA Public Registers</string>
+</resources>

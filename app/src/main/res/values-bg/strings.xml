@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">BG CellWatch</string>
+    <string name="app_subtitle">Мониторинг на мобилни мрежи в България</string>
+
+    <!-- Primary 5 Navigation Destinations -->
+    <string name="nav_map">Карта</string>
+    <string name="nav_live">На живо</string>
+    <string name="nav_history">История</string>
+    <string name="nav_analytics">Анализ</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Common Status & Actions -->
+    <string name="status_unavailable">Недостъпно</string>
+    <string name="status_monitoring_active">Фонов режим ВКЛ</string>
+    <string name="status_monitoring_paused">Старт фонов режим</string>
+    <string name="action_close">Затвори</string>
+    <string name="action_cancel">Отказ</string>
+    <string name="action_save">Запази</string>
+    <string name="action_delete">Изтрий</string>
+    <string name="action_export">Експорт</string>
+    <string name="action_view_on_map">Виж на картата</string>
+    <string name="action_poll_modem">Обнови модема</string>
+    <string name="action_grant_permissions">Дай разрешения</string>
+
+    <!-- Permissions -->
+    <string name="permission_banner_title">Нужни са разрешения за локация и телефон</string>
+    <string name="permission_banner_desc">Android изисква точна локация и достъп до състоянието на телефона, за да чете Cell ID, TAC/LAC, PCI, Dual SIM и разстоянието до базовите станции.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Мониторинг на мобилна мрежа</string>
+    <string name="notif_channel_desc">Непрекъснат фонов запис на базови станции и ниво на сигнала</string>
+    <string name="notif_handover_channel_name">Известия за смяна на клетка</string>
+    <string name="notif_handover_channel_desc">Незадължителни известия при смяна на базова станция, 4G/5G и загуба на сигнал</string>
+    <string name="notif_action_stop">Спри мониторинга</string>
+    <string name="notif_action_poll">Обнови сега</string>
+
+    <!-- Map Screen -->
+    <string name="map_layers_title">Слоеве и филтри на картата</string>
+    <string name="map_follow_gps">Следвай GPS</string>
+    <string name="map_free_explore">Свободно</string>
+    <string name="map_no_towers_title">Няма заредени станции в района</string>
+    <string name="map_no_towers_desc">Импортирайте OpenCelliD (MCC 284) или файлове от КРС/НЦОЗА в Настройки.</string>
+    <string name="map_import_db">Импорт БД</string>
+    <string name="map_heatmap_legend_title">Скала на топлинната карта</string>
+
+    <!-- Live Diagnostics -->
+    <string name="live_fgs_active">ФОНОВА УСЛУГА: АКТИВНА</string>
+    <string name="live_fgs_standby">ФОНОВА УСЛУГА: ИЗЧАКВАНЕ</string>
+    <string name="live_section_network">МРЕЖОВА ИНФОРМАЦИЯ</string>
+    <string name="live_section_identity">ИДЕНТИЧНОСТ НА КЛЕТКАТА</string>
+    <string name="live_section_rf">РАДИОЧЕСТОТНИ ПАРАМЕТРИ</string>
+    <string name="live_section_signal">СИГНАЛ И КАЧЕСТВО</string>
+    <string name="live_section_graphs">ГРАФИКИ НА СИГНАЛА В РЕАЛНО ВРЕМЕ</string>
+    <string name="live_section_tower">ЛОКАЦИЯ НА БАЗОВАТА СТАНЦИЯ</string>
+    <string name="live_section_neighbors">СЪСЕДНИ КЛЕТКИ</string>
+
+    <!-- History & Sessions -->
+    <string name="history_tab_events">Свързвания</string>
+    <string name="history_tab_sessions">Сесии</string>
+    <string name="history_tab_unknown">Неизвестни клетки</string>
+
+    <!-- Analytics & Speed Test -->
+    <string name="analytics_title">МРЕЖОВ АНАЛИЗ И СТАТИСТИКА</string>
+    <string name="analytics_speed_test_title">ВГРАДЕН ТЕСТ НА СКОРОСТТА</string>
+    <string name="speed_test_warning_title">Предупреждение за мобилни данни</string>
+    <string name="speed_test_warning_body">Тестът на скоростта изтегля и качва тестови данни (обикновено 10–30 MB) през текущата връзка. Продължаване?</string>
+    <string name="speed_test_start">Старт на тест</string>
+    <string name="speed_test_cancel">Спри теста</string>
+
+    <!-- Settings Categories -->
+    <string name="settings_cat_monitoring">МОНИТОРИНГ</string>
+    <string name="settings_cat_map">КАРТА И ОФЛАЙН КЕШ</string>
+    <string name="settings_cat_notifications">ИЗВЕСТИЯ</string>
+    <string name="settings_cat_database">БАЗА ДАННИ И РЕЗЕРВНО КОПИЕ</string>
+    <string name="settings_cat_privacy">ПОВЕРИТЕЛНОСТ И ЛОКАЛНИ ДАННИ</string>
+    <string name="settings_cat_application">ПРИЛОЖЕНИЕ</string>
+
+    <!-- Attribution -->
+    <string name="attribution_openfreemap">© OpenFreeMap © OpenMapTiles • Данни от OpenStreetMap</string>
+    <string name="attribution_opencellid">OpenCelliD.org (CC BY-SA 4.0) • Публични регистри КРС и НЦОЗА</string>
+</resources>
